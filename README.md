@@ -4,7 +4,7 @@
 
 # SpecRUA: Speculative Robot-Use Agents 🚀
 
-[![Paper](https://img.shields.io/badge/Paper-arXiv-orange)]()
+[![Paper](https://img.shields.io/badge/Paper-arXiv-orange)](https://arxiv.org/abs/2612.14929)
 [![Blog](https://img.shields.io/badge/Blog-SpecRUA-blue)](https://lamda-effml.github.io/blogs/specrua/)
 
 This is the official implementation of the paper **SpecRUA: Speculative Robot-Use Agents**, where we introduce a parallel speculation framework tailored to physical embodied agents named ***SpecRUA*** (_Speculative Robot-Use Agents_) 🚀.
@@ -60,6 +60,7 @@ If you find our SpecRUA useful for your research, please star our project and ci
   title   = {SpecRUA: Speculative Robot-Use Agents},
   author  = {Yu-Yang Qian and Xinghao Xie and Yuanbo Yang and Lanxiang Hu and Shaoxiong Duan and Hao Zhang and Peng Zhao},
   journal = {ArXiv preprint},
+  volume  = {arXiv:2612.14929},
   year    = {2026}
 }
 ```
