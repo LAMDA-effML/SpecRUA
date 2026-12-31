@@ -1,0 +1,60 @@
+ORA: Open Robot-Use Agents
+Copyright 2026 ORA contributors
+
+Original ORA code is distributed under Apache License 2.0.
+
+The vendored RoboTwin planner/robot adapters derive from RoboTwin at
+c3ddfa8b97d5519efa828b075999bd0006778e5e (MIT). The full upstream notice is
+in specrua/ora/environment/backends/robotwin/vendored/ROBOTWIN_LICENSE.txt.
+
+Parts of the planner chain derive from CaP-X (MIT), Copyright (c) 2026 Max Fu.
+The full notice is retained in
+specrua/ora/environment/backends/robotwin/vendored/CAPX_MIT_ATTRIBUTION.md.
+
+Simulator SDKs, model weights, benchmark assets and external dependencies
+are installed separately and retain their upstream licenses. No grant to
+those separately downloaded materials is implied by ORA's license.
+
+LIBERO-PRO task instructions
+----------------------------
+
+The LIBERO-PRO Research Team curated the LIBERO-PRO Perturbation Dataset.
+The instruction text in specrua/ora/environment/benchmarks/libero_pro_language.py
+is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+ORA grouped the BDDL instructions by task and perturbation in TASK_ROWS.
+SpecRUA retains the original wording.
+
+https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro/tree/c86fc3b8293185a6f373677018ff3e37f8391602
+https://creativecommons.org/licenses/by/4.0/
+
+LIBERO-PRO, Xueyang Zhou et al. (2025), https://arxiv.org/abs/2510.03827
+LIBERO, Bo Liu et al. (2023), https://arxiv.org/abs/2306.03310
+
+Modified ORA policy files
+-------------------------
+
+SpecRUA contributors modified the following ORA policy files.
+
+The baseline catalog selects LIBERO-Pro and RoboTwin.
+  specrua/ora/policy/baselines/native-full-explicit-motion-direct-v4.json
+
+The ALOHA profiles pin the SpecRUA RoboTwin adapter.
+  specrua/ora/policy/embodiments/aloha-agilex/control-profile-v10.json
+  specrua/ora/policy/embodiments/aloha-agilex/descriptor-public-geometry-v5-session-split-v1.json
+
+The Franka descriptors reference the bundled runtime adapters.
+  specrua/ora/policy/embodiments/franka-panda/descriptor-public-geometry-direct-v1-controller-feedback-v1-session-split-v1.json
+  specrua/ora/policy/embodiments/franka-panda/descriptor-public-geometry-v8-controller-feedback-v1-session-split-v1.json
+
+The prompt bundles, context profiles and task registry reference the bundled policy assets.
+  specrua/ora/policy/prompt_bundles/current_v4/libero-panda-native_api-v4.yaml
+  specrua/ora/policy/prompt_bundles/current_v4/robotwin-aloha-native_api-v4.yaml
+  specrua/ora/policy/environments/libero_pro/context-profile-public-direct-v1.json
+  specrua/ora/policy/environments/robotwin/context-profile-public-explicit-v6.json
+  specrua/ora/policy/environments/robotwin/task-contracts/registry-v4.json
+
+The tool manifests use descriptive component names, and the RoboTwin
+definitions shorten the align_plan description.
+  specrua/ora/policy/tool_surfaces/explicit_motion_v3/libero_placement_direct_overhead_v1-manifest.json
+  specrua/ora/policy/tool_surfaces/toolchain_b2_noservo_v1/robotwin_toolchain_b2_closed_noservo_v2-manifest.json
+  specrua/ora/policy/tool_surfaces/explicit_motion_v3/robotwin-additional-definitions-wait-v1.json
