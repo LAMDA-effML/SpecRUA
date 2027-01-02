@@ -162,6 +162,16 @@ class ReadOnlyPrefetch:
 class SharedReadPrefetch:
     """Subscribe per query; main-thread collection imports each owner's artifacts once."""
 
+    @staticmethod
+    def key(observation, name, args, step):
+        # Only saved-step tools accept these aliases. For grounding and compute,
+        # even a current step is an extra argument that the runtime must reject.
+        selected = args.get("step")
+        if name in {"geometry_query", "vision_segment"} and (
+                selected is None or (type(selected) is int and selected == step)):
+            args = {**args, "step": step}
+        return observation, *ReadOnlyPrefetch.key(name, args)
+
     def __init__(self, gateway, calls, step, registry, *, perception=False):
         runtime = gateway.runtime
         while hasattr(runtime, "base"):
@@ -173,9 +183,7 @@ class SharedReadPrefetch:
                 name, args = _arguments(call)
             except (ValueError, TypeError, ToolError):
                 continue  # The ordinary tool dispatcher pairs malformed calls with errors.
-            # Only equivalent source-observation aliases are normalized; retain every other argument.
-            canonical = {**args, "step": step} if args.get("step", step) in (None, step) else args
-            key = observation, *ReadOnlyPrefetch.key(name, canonical)
+            key = self.key(observation, name, args, step)
             job = registry.get(key)
             if job is not None and job.state() == "failed":
                 job = None
