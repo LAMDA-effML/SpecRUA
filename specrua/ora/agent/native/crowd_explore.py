@@ -1360,14 +1360,14 @@ class CrowdExplore(SpecRoboticAction):
                 self.localized_observation = turn.current_observation_id
 
     def _initial_completed_read(self, gateway, name, arguments):
-        from .readonly_prefetch import ReadOnlyPrefetch
+        from .readonly_prefetch import SharedReadPrefetch
         if not getattr(self, "current", None):
             return None
         session, turn, _ = self.current
         args = dict(gateway.arguments(name, arguments))
         if turn.step != 0 or args.get("step") not in (None, 0) or turn.terminal_lifecycle:
             return None
-        key = turn.current_observation_id, *ReadOnlyPrefetch.key(name, {**args, "step": 0})
+        key = SharedReadPrefetch.key(turn.current_observation_id, name, args, turn.step)
         job = self.shared_reads.get(key)
         if job is None or not job.future.done():
             return None
